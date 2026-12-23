@@ -39,9 +39,9 @@ Jarvis jaisa, par Hinglish mein aur zyada smart!
    ```
 2. `.env` kholo aur apni key daalo:
    ```env
-   GEMINI_API_KEY=AIzaSy...tumhari_asli_key...
+   GEMINI_API_KEY=AQ.Ab8RN6J6iPeP0FAvqQIGzt88PBuzghB07QCHiPnRD34uAo0V4Q
    VOICE_NAME=Kore
-   DEFAULT_CITY=Mumbai
+   DEFAULT_CITY=Ganga Ganj 
    DEFAULT_STOCKS=RELIANCE.NS,TCS.NS,AAPL
    ```
    *(Optional)* YouTube stats ke liye `YOUTUBE_API_KEY` aur `YOUTUBE_CHANNEL_ID` bhi daal sakte ho.  
