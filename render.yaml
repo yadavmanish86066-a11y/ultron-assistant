@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: ultron-assistant
+    env: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python main.py
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-2.5-flash
+      - key: TTS_MODEL
+        value: gemini-2.5-flash-preview-tts
+      - key: VOICE_NAME
+        value: Kore
+      - key: DEFAULT_CITY
+        value: Mumbai
+      - key: DEFAULT_STOCKS
+        value: RELIANCE.NS,TCS.NS,AAPL
+      - key: YOUTUBE_API_KEY
+        sync: false
+      - key: YOUTUBE_CHANNEL_ID
+        sync: false

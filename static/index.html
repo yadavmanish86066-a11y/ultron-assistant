@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#02050c" />
+  <meta name="description" content="ULTRON — Futuristic Hinglish personal AI voice assistant powered by Gemini 2.5 Flash." />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="ULTRON" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="apple-touch-icon" href="/static/icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" href="/static/icons/icon-192.png" />
+  <title>ULTRON // Personal AI Assistant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body data-state="idle">
+  <!-- Background atmosphere + perspective grid floor -->
+  <div class="hud-backdrop" aria-hidden="true">
+    <div class="vignette"></div>
+    <div class="horizon-glow"></div>
+    <div class="grid-floor-wrap">
+      <div class="grid-floor"></div>
+    </div>
+    <div class="scanline-overlay"></div>
+  </div>
+
+  <!-- Main Mobile-First HUD Shell -->
+  <div class="hud-shell">
+    <!-- Top Monospace Telemetry Bar -->
+    <header class="hud-header">
+      <div class="status-cluster">
+        <span class="status-indicator" id="statusDot"></span>
+        <div class="status-texts">
+          <h1 class="brand-title" id="statusLabel">ULTRON // ONLINE</h1>
+          <div class="sub-telemetry" id="subTelemetry">VOICE: KORE · TASKS: 0 · MEM: 0</div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="briefingBtn" title="Morning Briefing" aria-label="Morning Briefing">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+        </button>
+        <button class="icon-btn" id="drawerTasksBtn" title="Tasks & Memory" aria-label="Open Tasks and Memory">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 11l3 3L22 4"></path>
+            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+          </svg>
+        </button>
+        <button class="icon-btn" id="drawerSettingsBtn" title="Settings" aria-label="Open Settings">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Centrepiece Glowing Orb Stage -->
+    <section class="orb-stage" aria-label="ULTRON voice orb">
+      <div class="orb-wrapper" id="orbWrapper" role="button" tabindex="0" aria-label="Tap to speak to Ultron">
+        <canvas id="orbCanvas" width="320" height="320"></canvas>
+        <div class="orb-ring ring-outer"></div>
+        <div class="orb-ring ring-mid"></div>
+        <div class="orb-ring ring-inner"></div>
+        <div class="orb-core">
+          <div class="orb-core-shine"></div>
+        </div>
+      </div>
+
+      <div class="orb-caption">
+        <span class="mono-state" id="stateCaption">SYSTEM READY // TAP MIC OR SAY "HEY ULTRON"</span>
+      </div>
+
+      <!-- Compact quick action chips -->
+      <div class="quick-chips" role="group" aria-label="Quick commands">
+        <button class="chip" data-prompt="Morning briefing do">Briefing</button>
+        <button class="chip" data-prompt="Aaj ke mere tasks kya hain?">Tasks</button>
+        <button class="chip" data-prompt="Latest emails summarise karo">Emails</button>
+        <button class="chip" data-prompt="Aaj ki meetings batao">Meetings</button>
+        <button class="chip" data-prompt="RELIANCE.NS aur AAPL stock price check karo">Stocks</button>
+        <button class="chip" data-prompt="Mere YouTube channel ke stats batao">YouTube</button>
+      </div>
+    </section>
+
+    <!-- Chat Transcript Below the Orb -->
+    <main class="transcript-panel" id="transcriptPanel" aria-live="polite">
+      <div class="transcript-list" id="transcriptList"></div>
+    </main>
+
+    <!-- Bottom Mobile-First Voice & Command Dock -->
+    <footer class="control-dock">
+      <div class="wake-row">
+        <button class="wake-toggle" id="wakeToggleBtn" aria-pressed="false">
+          <span class="wake-dot"></span>
+          <span id="wakeToggleLabel">WAKE WORD // OFF</span>
+        </button>
+        <button class="mute-toggle" id="ttsToggleBtn" aria-pressed="false" title="Toggle voice output">
+          <span id="ttsToggleLabel">AUDIO // ON</span>
+        </button>
+      </div>
+
+      <div class="dock-main">
+        <form class="text-form" id="chatForm" autocomplete="off">
+          <input
+            type="text"
+            id="textInput"
+            placeholder="Bolo ya type karo, boss..."
+            aria-label="Message to Ultron"
+          />
+          <button type="submit" class="send-btn" id="sendBtn" aria-label="Send message">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="22" y1="2" x2="11" y2="13"></line>
+              <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+            </svg>
+          </button>
+        </form>
+
+        <button class="mic-btn" id="micBtn" aria-label="Push to talk" title="Push or tap to talk">
+          <span class="mic-pulse"></span>
+          <svg class="mic-icon" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+            <line x1="12" y1="19" x2="12" y2="23"></line>
+            <line x1="8" y1="23" x2="16" y2="23"></line>
+          </svg>
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Slide-Over HUD Drawer (Settings / Tasks / Memory) -->
+  <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+  <aside class="hud-drawer" id="hudDrawer" aria-label="ULTRON Control Panel" hidden>
+    <div class="drawer-head">
+      <div class="drawer-tabs" role="tablist">
+        <button class="tab-btn active" data-tab="settings" role="tab">SETTINGS</button>
+        <button class="tab-btn" data-tab="tasks" role="tab">TASKS.ND</button>
+        <button class="tab-btn" data-tab="memory" role="tab">MEMORY</button>
+      </div>
+      <button class="icon-btn" id="closeDrawerBtn" aria-label="Close panel">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <div class="drawer-body">
+      <!-- SETTINGS TAB -->
+      <section class="tab-panel active" id="tab-settings">
+        <div class="field-group">
+          <label for="geminiKeyInput">GEMINI API KEY <span class="badge" id="geminiBadge">CHECK</span></label>
+          <input type="password" id="geminiKeyInput" placeholder="Paste Google AI Studio key..." />
+          <p class="hint">Free key: aistudio.google.com/apikey (stored in .env, never hardcoded).</p>
+        </div>
+
+        <div class="field-row">
+          <div class="field-group">
+            <label for="voiceSelect">GEMINI VOICE</label>
+            <select id="voiceSelect">
+              <option value="Kore">Kore (default)</option>
+              <option value="Puck">Puck</option>
+              <option value="Charon">Charon</option>
+              <option value="Fenrir">Fenrir</option>
+              <option value="Aoede">Aoede</option>
+              <option value="Zephyr">Zephyr</option>
+              <option value="Leda">Leda</option>
+              <option value="Orus">Orus</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="sttLangSelect">MIC LANGUAGE</label>
+            <select id="sttLangSelect">
+              <option value="en-IN">en-IN (Hinglish)</option>
+              <option value="hi-IN">hi-IN (Hindi)</option>
+              <option value="en-US">en-US (English)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field-group">
+            <label for="cityInput">CITY (WEATHER)</label>
+            <input type="text" id="cityInput" placeholder="Mumbai" />
+          </div>
+          <div class="field-group">
+            <label for="stocksInput">STOCK WATCHLIST</label>
+            <input type="text" id="stocksInput" placeholder="RELIANCE.NS,TCS.NS,AAPL" />
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="ytKeyInput">YOUTUBE API KEY <span class="badge" id="ytBadge">OPTIONAL</span></label>
+          <input type="password" id="ytKeyInput" placeholder="Optional YouTube Data API v3 key" />
+        </div>
+        <div class="field-group">
+          <label for="ytChannelInput">YOUTUBE CHANNEL ID / @HANDLE</label>
+          <input type="text" id="ytChannelInput" placeholder="@yourhandle or UC..." />
+        </div>
+
+        <div class="field-group">
+          <label>GOOGLE AUTH (GMAIL &amp; CALENDAR) <span class="badge" id="googleBadge">OFFLINE</span></label>
+          <button type="button" class="secondary-btn" id="googleConnectBtn">Connect Google Account</button>
+          <p class="hint">Requires credentials.json in project folder (steps in README).</p>
+        </div>
+
+        <div class="drawer-actions">
+          <button type="button" class="primary-btn" id="saveSettingsBtn">Save Settings</button>
+          <button type="button" class="secondary-btn" id="resetChatBtn">Clear Chat</button>
+          <button type="button" class="secondary-btn" id="installPwaBtn" hidden>Install App on Phone</button>
+        </div>
+        <div class="toast-inline" id="settingsFeedback"></div>
+      </section>
+
+      <!-- TASKS TAB -->
+      <section class="tab-panel" id="tab-tasks">
+        <form class="inline-add" id="addTaskForm">
+          <input type="text" id="newTaskInput" placeholder="Naya task add karo, boss..." />
+          <button type="submit" class="primary-btn sm">Add</button>
+        </form>
+        <div class="tasks-list" id="tasksList"></div>
+
+        <div class="raw-section">
+          <label for="tasksRawEditor">EDIT tasks.nd RAW</label>
+          <textarea id="tasksRawEditor" rows="7" spellcheck="false"></textarea>
+          <button type="button" class="secondary-btn" id="saveTasksRawBtn">Save tasks.nd</button>
+        </div>
+      </section>
+
+      <!-- MEMORY TAB -->
+      <section class="tab-panel" id="tab-memory">
+        <div class="memory-profile-card" id="memoryProfileCard">
+          <div class="field-row">
+            <div class="field-group">
+              <label for="memNameInput">YOUR NAME</label>
+              <input type="text" id="memNameInput" placeholder="Boss" />
+            </div>
+            <div class="field-group">
+              <label for="memCityInput">HOME CITY</label>
+              <input type="text" id="memCityInput" placeholder="Mumbai" />
+            </div>
+          </div>
+          <div class="field-group">
+            <label for="memLikesInput">LIKES (COMMA SEPARATED)</label>
+            <input type="text" id="memLikesInput" placeholder="chai, coding, cricket" />
+          </div>
+          <button type="button" class="secondary-btn" id="saveProfileBtn">Update Profile</button>
+        </div>
+
+        <form class="inline-add" id="addMemoryForm">
+          <input type="text" id="newMemoryInput" placeholder="Yaad rakhna: ..." />
+          <button type="submit" class="primary-btn sm">Save</button>
+        </form>
+
+        <div class="memory-facts-list" id="memoryFactsList"></div>
+      </section>
+    </div>
+  </aside>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

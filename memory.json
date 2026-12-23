@@ -1,0 +1,21 @@
+{
+  "profile": {
+    "name": "Boss",
+    "preferred_language": "Hinglish",
+    "city": "Mumbai",
+    "likes": [
+      "tech & AI",
+      "short witty answers"
+    ]
+  },
+  "upcoming_meetings": [],
+  "facts": [
+    {
+      "id": "mem_welcome",
+      "text": "User prefers short, friendly Hinglish replies and likes being called 'boss'.",
+      "category": "preference",
+      "created_at": "2026-12-23T08:00:00Z"
+    }
+  ],
+  "updated_at": "2026-12-23T08:00:00Z"
+}
