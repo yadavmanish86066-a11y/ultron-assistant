@@ -9,7 +9,7 @@ Jarvis jaisa, par Hinglish mein aur zyada smart!
 
 1. **Tasks (`tasks.nd`)**: Startup par `tasks.nd` padhta hai aur UI se add/tick/edit bhi kar sakte ho.
 2. **Voice (STT + Gemini TTS)**: Push-to-talk mic button + Gemini Text-to-Speech (`VOICE_NAME=Kore`, configurable).
-3. **Gemini -3.5 Flash Brain**: Smart, witty Hinglish replies — tumhe hamesha `"boss"` bulata hai!
+3. **Gemini -3.6 Flash Brain**: Smart, witty Hinglish replies — tumhe hamesha `"boss"` bulata hai!
 4. **Wake Word (`"Hey Ultron"`)**: Toggle ON karo, phir `"Hey Ultron"` bolo → reply: *"Haan boss, boliye?"*
 5. **Smart Tools (Function Calling)**:
    - 📧 **Gmail**: Latest emails padhna, summarise karna, reply draft banana (Google Auth)
